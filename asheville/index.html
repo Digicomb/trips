@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#23404a">
+<title>Asheville at Sunset</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='46' r='26' fill='%23f0903c'/><path d='M0 74l28-26 20 18 22-22 30 30v26H0z' fill='%2323404a'/></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,700;0,800;1,400&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fbf8f1;--card:#fff;--ink:#23404a;--mute:#55696c;--rose:#ad3f24;--leaf:#4a7a4c;--water:#1c6b7a;--mist:#e8efe2;--bloom:#fae9d2;--sun:#ffd98a;--rule:#e0d7c3}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(29px,4vw,42px);margin-bottom:10px}h3{font-size:22px;margin-bottom:4px}
+p{margin:0}a{color:var(--water);text-underline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section.wrap{padding-block:clamp(36px,5vw,60px)}section.tight{padding-top:0}
+.lead{max-width:66ch;margin-bottom:20px}.small{font-size:15px;color:var(--mute)}.bad{color:var(--rose)}
+.hero{position:relative;height:clamp(420px,46vw,600px);overflow:hidden;background:#7a3f80;color:#fff;text-shadow:0 1px 14px #2f2a5e99}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(44px,6vw,76px)}
+.hero .all{display:inline-block;color:#fff;font-weight:700;padding:10px 0;margin:-24px 0 4px}
+.hero p{font-size:clamp(18px,1.9vw,22px);margin-top:14px;max-width:25em}
+nav{position:sticky;top:0;z-index:1100;background:var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px;white-space:nowrap}nav a:hover{color:var(--sun)}
+.btn,.seg button{font:700 16px Mulish,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff}.btn:disabled{opacity:.6}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;padding:0 13px;font-size:15px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}.seg button:focus-visible{outline-offset:-4px}
+#practice{background:var(--sun);padding:8px 0;font-weight:700}
+.now{display:grid;gap:20px}
+.clock{background:var(--ink);color:#fff;border-radius:18px;padding:26px}.clock .big{font-size:clamp(27px,3.4vw,38px)}
+.clock dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 14px}.clock dt{color:#b9d0cf}.clock dd{margin:0;font-weight:700}
+.clock label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#b9d0cf;font-size:15px}
+.clock input{font:700 17px Mulish,sans-serif;min-height:44px;border-radius:8px;border:0;padding:0 10px;color:var(--ink);background:#fff}
+.clock button{background:none;border:0;color:var(--sun);font:700 15px Mulish,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+#road{margin-top:14px;font-size:15px}#road h2{font-size:18px;margin:0 0 2px}#road ul{margin:8px 0 0;padding-left:18px}#road .small{font-size:14px}
+.pl{list-style:none;margin:8px 0 0;padding:0;max-width:66ch}.tl .pl li{display:block;padding:9px 0;border-top:1px solid var(--rule)}.pl b{font-weight:800}
+.tl .sunset h3,.tl .sunrise h3{color:#b34716}.tl .sunset h3::before,.tl .sunrise h3::before{content:"";display:inline-block;width:20px;height:10px;margin-right:8px;border-radius:20px 20px 0 0;background:linear-gradient(#d9607a,#f79a5e);vertical-align:3px}
+.tl .moon h3{color:#5a3f8c}.tl .moon h3::before{content:"";display:inline-block;width:14px;height:14px;margin-right:9px;border-radius:50%;box-shadow:inset -4px -2px 0 #7a5cb0;vertical-align:-1px}
+.pin.sun{background:#d2622a}
+.act{display:flex;flex-wrap:wrap;gap:2px 18px}.act a{display:inline-block;font-weight:700;padding:7px 0}.river{font-weight:700;color:var(--water)}
+#map{height:min(68vh,640px);border-radius:18px;border:2px solid var(--ink);background:#e4e3ad;isolation:isolate}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}#mapmsg:not(:empty){margin-top:10px}
+.hrs{font-weight:700;color:var(--water);margin-top:4px}.hrs.shut{color:var(--rose)}.tl .walk h3::before{content:"";display:inline-block;width:15px;height:13px;margin-right:9px;background:var(--leaf);clip-path:polygon(0 100%,38% 10%,58% 52%,70% 32%,100% 100%)}
+.lbl{white-space:nowrap;font:800 13px Mulish,sans-serif;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.lbl.st{font:400 19px "Young Serif",serif;color:#4f6d7c}.lbl.big{font-size:15px}.lo .lbl.sm{display:none}
+.lbl.left span{position:absolute;right:0;top:0}
+.pin{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--water);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 5px #0006;font:800 15px/1 Mulish,sans-serif}.pin b{transform:rotate(45deg)}
+.pin.night{background:var(--rose)}.pin.fun{background:#5a3f8c}.far .pin.town{display:none}#map:not(.far) .ash{display:none}.wide .pin.area{display:none}#map:not(.far) .pin.night,#map:not(.far) .leaflet-overlay-pane{display:none}.pin.rest{background:var(--leaf)}
+.leaflet-popup-content{font:16px/1.45 Mulish,sans-serif;margin:12px 14px}.leaflet-popup-content-wrapper{border-radius:12px;color:var(--ink)}
+.ckdot{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff}.me{width:20px;height:20px;border-radius:50%;background:#1f6fe0;border:3px solid #fff;box-shadow:0 0 0 2px #1f6fe0}
+#ckform{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}#ckform input{font:17px Mulish,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);width:min(100%,240px)}
+.day{border-top:2px solid var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 36px}
+.day header{align-self:start;position:sticky;top:64px}.day header .d{font-weight:800;color:var(--rose)}.day header h3{font-size:27px;margin:2px 0 8px}
+.day.today{background:linear-gradient(90deg,var(--bloom),transparent);box-shadow:-16px 0 0 var(--bloom)}
+.wx{margin-top:12px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 18px;padding-bottom:20px}.tl li:last-child{padding-bottom:0}
+.tl time{font-weight:800;text-align:right;white-space:nowrap;color:var(--mute);padding-top:2px}.tl p{max-width:62ch}
+.tl .falls h3{color:var(--water)}.tl .falls h3::before{content:"";display:inline-block;width:13px;height:17px;margin-right:9px;background:var(--water);clip-path:path("M6.5 0Q13 8.500 13 11.500a6.500 5.500 0 0 1-13 0Q0 8.500 6.500 0z")}
+.note{background:var(--bloom);border-radius:12px;padding:12px 16px;margin-top:10px;max-width:66ch}
+footer{padding:24px 0 44px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{height:560px}.day{grid-template-columns:minmax(0,1fr)}.day header{position:static;margin-bottom:12px}.tl li{grid-template-columns:70px minmax(0,1fr);gap:0 12px}.tl time{font-size:15px}#map{height:56vh}nav a{padding:12px 9px}.seg{width:100%}.seg{display:grid;grid-template-columns:repeat(2,1fr)}.seg button{padding:0 4px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.fl{animation:fl ease-in-out infinite alternate}@keyframes fl{to{transform:translate(var(--x),var(--y))}}.wg{animation:wg ease-in-out infinite alternate}@keyframes wg{to{transform:scaleX(.3)}}.gl{animation:gl ease-in-out infinite alternate}@keyframes gl{to{opacity:.15}}.pulse{animation:pulse 6s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.8}}}
+</style>
+</head>
+<body>
+<div id="practice" hidden><div class="wrap">Practice mode: this page is pretending it’s <span id="ptime"></span>.</div></div>
+<header class="hero"><svg id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2350"/><stop offset=".28" stop-color="#4a3f7e"/><stop offset=".46" stop-color="#a8557f"/><stop offset=".6" stop-color="#ee8a68"/><stop offset=".72" stop-color="#ffd08a"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#ffdf8f" stop-opacity=".7"/><stop offset="1" stop-color="#ffb35e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7788e"/><stop offset="1" stop-color="#8e6390"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6f9e"/><stop offset="1" stop-color="#4f6488"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6a74"/><stop offset="1" stop-color="#2c5254"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7f52"/><stop offset="1" stop-color="#2f5a41"/></linearGradient>
+ <filter id="w" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="4" seed="8"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs>
+ <rect width="1200" height="600" fill="url(#sky)"/><g id="stars" fill="#fff"></g><circle class="pulse" cx="800" cy="352" r="210" fill="url(#glow)"/><circle cx="800" cy="352" r="30" fill="#fff6d8"/>
+ <g filter="url(#w)"><path d="M-30 368C70 340 130 318 220 330S360 352 440 322 560 300 640 334 760 366 850 356 980 312 1060 318 1180 350 1240 340V640H-30z" fill="url(#r1)"/><path d="M-30 420C80 380 170 372 270 396S430 418 520 390 650 372 740 402 900 420 990 388 1140 372 1240 398V640H-30z" fill="url(#r2)"/><path d="M-30 468C100 430 210 430 330 452S540 470 660 448 850 446 960 462 1130 440 1240 446V640H-30z" fill="url(#r3)"/></g>
+ <g id="town"></g><g filter="url(#w)"><path d="M-30 520q200-26 420-6t300 4 240 2 300-10v120H-30z" fill="url(#gd)"/></g><g id="firs"></g><g id="fly"></g></svg>
+ <div class="wrap"><a class="all" href="../">All trips</a><h1>Asheville at Sunset</h1><p>Mountain views, two waterfalls and a whole lot of pinball. <span id="dates" style="display:block"></span></p></div></header>
+<nav aria-label="Page"><div class="wrap"><span id="navd"></span><a href="#mapsec">Map</a><a href="#d-prep">Before</a></div></nav>
+
+<section id="now" class="wrap"><div class="now">
+ <div class="clock"><div class="big" id="c1"></div><dl id="c2"></dl><label id="cl"><span id="cll"></span> <input type="time" id="left"> <button id="lreset" hidden>Back to plan</button></label></div>
+  <div id="road" aria-live="polite" hidden></div>
+</div></section>
+
+
+
+<section id="days" class="wrap tight"><h2>The whole trip, in order</h2><p class="lead">Everything for each stop is right where you need it. Times are a plan, not a schedule to keep.</p><div id="dl"></div></section>
+
+<section id="mapsec" class="wrap tight"><h2>The map</h2>
+ <div id="map" role="region" aria-label="Route map"></div><p id="mapmsg" aria-live="polite"></p>
+ <div class="bar"><button class="btn go" id="b-check" hidden>Check in</button><button class="btn" id="b-me" aria-pressed="false">Show where I am</button><button class="btn" id="b-flow" aria-pressed="false">Traffic colors</button>
+  <div class="seg" role="group" aria-label="Zoom to" id="zoom"></div></div>
+ <form id="ckform" hidden><input id="ck-note" maxlength="140" aria-label="Note, optional" placeholder="Note, optional" autocomplete="off"><input id="ck-code" aria-label="Check-in code" placeholder="Check-in code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn go" id="ck-send">Send check-in</button><button type="button" class="btn" id="ck-cancel">Cancel</button><span id="ck-msg" aria-live="polite"></span></form>
+ <p id="seen" class="small" style="margin-top:12px"></p></section>
+
+
+<footer class="wrap">All times are Eastern. Drive times are estimates. Hours were checked in December 2026, so call ahead. Live maps: <a href="https://drivenc.gov/">DriveNC</a>, <a href="https://smartway.tn.gov/">SmartWay</a>, <a href="https://goky.ky.gov/">GoKY</a>. Not affiliated with any place named here.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script><script src="plan.js"></script><script src="traffic-key.js"></script><script src="app.js"></script>
+</body>
+</html>

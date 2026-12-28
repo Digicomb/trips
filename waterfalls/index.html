@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17433f">
+<title>Spring Waterfalls</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 6Q84 52 84 66a34 30 0 0 1-68 0Q16 52 50 6z' fill='%233f8f9c'/></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,700;0,800;1,400&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f7faf4;--card:#fff;--ink:#17433f;--mute:#4d6b66;--rose:#b02a63;--leaf:#4f8a4b;--water:#2b7c8b;--mist:#dcebe6;--bloom:#f6dbe6;--sun:#f4d471;--rule:#cfdfd6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(29px,4vw,42px);margin-bottom:10px}h3{font-size:22px;margin-bottom:4px}
+p{margin:0}a{color:var(--water);text-underline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section.wrap{padding-block:clamp(36px,5vw,60px)}section.tight{padding-top:0}
+.lead{max-width:66ch;margin-bottom:20px}.small{font-size:15px;color:var(--mute)}.bad{color:var(--rose)}
+.hero{position:relative;height:clamp(420px,46vw,600px);overflow:hidden;background:#7a3f80;color:#fff;text-shadow:0 1px 14px #2f2a5e99}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(44px,6vw,76px)}
+.hero .all{display:inline-block;color:#fff;font-weight:700;padding:10px 0;margin:-24px 0 4px}
+.hero p{font-size:clamp(18px,1.9vw,22px);margin-top:14px;max-width:25em}
+nav{position:sticky;top:0;z-index:1100;background:var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px;white-space:nowrap}nav a:hover{color:var(--sun)}
+.btn,.seg button{font:700 16px Mulish,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff}.btn:disabled{opacity:.6}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;padding:0 13px;font-size:15px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}.seg button:focus-visible{outline-offset:-4px}
+#practice{background:var(--sun);padding:8px 0;font-weight:700}
+.now{display:grid;gap:20px}
+.clock{background:var(--ink);color:#fff;border-radius:18px;padding:26px}.clock .big{font-size:clamp(27px,3.4vw,38px)}
+.clock dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 14px}.clock dt{color:#b9d4cd}.clock dd{margin:0;font-weight:700}
+.clock label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#b9d4cd;font-size:15px}
+.clock input{font:700 17px Mulish,sans-serif;min-height:44px;border-radius:8px;border:0;padding:0 10px;color:var(--ink);background:#fff}
+.clock button{background:none;border:0;color:var(--sun);font:700 15px Mulish,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+#road{margin-top:14px;font-size:15px}#road h2{font-size:18px;margin:0 0 2px}#road ul{margin:8px 0 0;padding-left:18px}#road .small{font-size:14px}
+.pl{list-style:none;margin:8px 0 0;padding:0;max-width:66ch}.tl .pl li{display:block;padding:9px 0;border-top:1px solid var(--rule)}.pl b{font-weight:800}
+.tl .sunset h3,.tl .sunrise h3{color:#b34716}.tl .sunset h3::before,.tl .sunrise h3::before{content:"";display:inline-block;width:20px;height:10px;margin-right:8px;border-radius:20px 20px 0 0;background:linear-gradient(#d9607a,#f79a5e);vertical-align:3px}
+.tl .moon h3{color:#5a3f8c}.tl .moon h3::before{content:"";display:inline-block;width:14px;height:14px;margin-right:9px;border-radius:50%;box-shadow:inset -4px -2px 0 #7a5cb0;vertical-align:-1px}
+.pin.sun{background:#d2622a}
+.act{display:flex;flex-wrap:wrap;gap:2px 18px}.act a{display:inline-block;font-weight:700;padding:7px 0}.river{font-weight:700;color:var(--water)}
+#map{height:min(68vh,640px);border-radius:18px;border:2px solid var(--ink);background:#dfeabf;isolation:isolate}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}#mapmsg:not(:empty){margin-top:10px}
+.lbl{white-space:nowrap;font:800 13px Mulish,sans-serif;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.lbl.st{font:400 19px "Young Serif",serif;color:#4f6d7c}.lbl.big{font-size:15px}.lo .lbl.sm{display:none}
+.lbl.left span{position:absolute;right:0;top:0}
+.pin{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--water);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 5px #0006;font:800 15px/1 Mulish,sans-serif}.pin b{transform:rotate(45deg)}
+.pin.night{background:var(--rose)}.pin.fun{background:#5a3f8c}.far .pin.town{display:none}#map:not(.far) .pin.night,#map:not(.far) .leaflet-overlay-pane{display:none}.pin.rest{background:var(--leaf)}
+.leaflet-popup-content{font:16px/1.45 Mulish,sans-serif;margin:12px 14px}.leaflet-popup-content-wrapper{border-radius:12px;color:var(--ink)}
+.ckdot{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff}.me{width:20px;height:20px;border-radius:50%;background:#1f6fe0;border:3px solid #fff;box-shadow:0 0 0 2px #1f6fe0}
+#ckform{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}#ckform input{font:17px Mulish,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);width:min(100%,240px)}
+.day{border-top:2px solid var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 36px}
+.day header{align-self:start;position:sticky;top:64px}.day header .d{font-weight:800;color:var(--rose)}.day header h3{font-size:27px;margin:2px 0 8px}
+.day.today{background:linear-gradient(90deg,var(--bloom),transparent);box-shadow:-16px 0 0 var(--bloom)}
+.wx{margin-top:12px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 18px;padding-bottom:20px}.tl li:last-child{padding-bottom:0}
+.tl time{font-weight:800;text-align:right;white-space:nowrap;color:var(--mute);padding-top:2px}.tl p{max-width:62ch}
+.tl .falls h3{color:var(--water)}.tl .falls h3::before{content:"";display:inline-block;width:13px;height:17px;margin-right:9px;background:var(--water);clip-path:path("M6.5 0Q13 8.500 13 11.500a6.500 5.500 0 0 1-13 0Q0 8.500 6.500 0z")}
+.note{background:var(--bloom);border-radius:12px;padding:12px 16px;margin-top:10px;max-width:66ch}
+footer{padding:24px 0 44px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{height:560px}.day{grid-template-columns:minmax(0,1fr)}.day header{position:static;margin-bottom:12px}.tl li{grid-template-columns:70px minmax(0,1fr);gap:0 12px}.tl time{font-size:15px}#map{height:56vh}nav a{padding:12px 9px}.seg{width:100%}.seg{display:grid;grid-template-columns:repeat(2,1fr)}.seg button{padding:0 4px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.st{animation:st linear infinite}@keyframes st{to{stroke-dashoffset:var(--l)}}.mi{animation:mi ease-in-out infinite alternate}@keyframes mi{to{transform:translate(var(--x),-14px);opacity:.35}}.gl{animation:gl ease-in-out infinite alternate}@keyframes gl{to{opacity:.15}}.pulse{animation:pulse 6s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.8}}}
+</style>
+</head>
+<body>
+<div id="practice" hidden><div class="wrap">Practice mode: this page is pretending it’s <span id="ptime"></span>.</div></div>
+<header class="hero"><svg id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2a5e"/><stop offset=".3" stop-color="#7a3f80"/><stop offset=".5" stop-color="#d9607a"/><stop offset=".64" stop-color="#f79a5e"/><stop offset=".76" stop-color="#ffd27a"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#ffdf8f" stop-opacity=".75"/><stop offset="1" stop-color="#ffb35e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".3" stop-color="#f3c6d3"/><stop offset="1" stop-color="#cfe0f2"/></linearGradient>
+ <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58a78"/><stop offset=".5" stop-color="#8a5a92"/><stop offset="1" stop-color="#33305f"/></linearGradient>
+ <radialGradient id="mist"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="w" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="4" seed="8"/><feDisplacementMap in="SourceGraphic" scale="20"/></filter>
+ <clipPath id="lip"><path d="M808 316q22-12 62-10t64 8q-4 40 4 78 12 66 8 142H796q-6-72 6-140 8-40 6-78z"/></clipPath></defs>
+ <rect width="1200" height="600" fill="url(#sky)"/><circle class="pulse" cx="690" cy="352" r="210" fill="url(#glow)"/><circle cx="690" cy="352" r="34" fill="#fff6d8"/>
+ <g filter="url(#w)"><path d="M-30 380q150-60 300-22t300 4 220-14 440-30v300H-30z" fill="#a4587f"/><path d="M-30 424q200-56 400-20t340 4 520-40v260H-30z" fill="#6d4276"/>
+ <path d="M-30 480q240-60 520-24t240 8v150H-30z" fill="#453463"/></g>
+ <rect y="520" width="1200" height="80" fill="url(#pool)"/><g id="shine" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round"></g>
+ <path d="M790 306h160v226H790z" fill="#33284f"/><g clip-path="url(#lip)"><path d="M780 296h180v244H780z" fill="url(#water)"/><g id="falls" fill="none" stroke-linecap="round"></g></g>
+ <g filter="url(#w)"><path d="M820 300q-60-22-100 26t-74 96-40 118h202q-10-70 2-126 12-62 10-114z" fill="#2b2447"/><path d="M924 300q90-60 180-46t130 20v290H934q14-70 2-150-12-60-12-114z" fill="#2b2447"/><path d="M724 372q30-34 70-40-20 60-22 110-30-40-48-70zM980 330q60-30 110-20-50 50-60 110-30-50-50-90z" fill="#4a3566"/></g>
+ <g id="mists"></g>
+ <g filter="url(#w)" fill="#1d1a38"><path d="M-30 566q180-46 420-10t260 24 200 0 380-34v80H-30z"/></g><g id="firs" fill="#1d1a38"></g></svg>
+ <div class="wrap"><a class="all" href="../">All trips</a><h1>Spring Waterfalls</h1><p>Seven waterfalls and four sunsets. Wednesday, May 5 to Sunday, May 9.</p></div></header>
+<nav aria-label="Page"><div class="wrap"><a href="#d-wed">Wed</a><a href="#d-thu">Thu</a><a href="#d-fri">Fri</a><a href="#d-sat">Sat</a><a href="#d-sun">Sun</a><a href="#mapsec">Map</a><a href="#d-prep">Before</a></div></nav>
+
+<section id="now" class="wrap"><div class="now">
+ <div class="clock"><div class="big" id="c1"></div><dl id="c2"></dl><label id="cl"><span id="cll"></span> <input type="time" id="left"> <button id="lreset" hidden>Back to plan</button></label></div>
+  <div id="road" aria-live="polite" hidden></div>
+</div></section>
+
+
+
+<section id="days" class="wrap tight"><h2>The whole trip, in order</h2><p class="lead">Everything for each stop is right where you need it. Times are a plan, not a schedule to keep.</p><div id="dl"></div></section>
+
+<section id="mapsec" class="wrap tight"><h2>The loop</h2>
+ <div id="map" role="region" aria-label="Route map"></div><p id="mapmsg" aria-live="polite"></p>
+ <div class="bar"><button class="btn go" id="b-check" hidden>Check in</button><button class="btn" id="b-me" aria-pressed="false">Show where I am</button><button class="btn" id="b-flow" aria-pressed="false">Traffic colors</button>
+  <div class="seg" role="group" aria-label="Zoom to" id="zoom"></div></div>
+ <form id="ckform" hidden><input id="ck-note" maxlength="140" aria-label="Note, optional" placeholder="Note, optional" autocomplete="off"><input id="ck-code" aria-label="Check-in code" placeholder="Check-in code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn go" id="ck-send">Send check-in</button><button type="button" class="btn" id="ck-cancel">Cancel</button><span id="ck-msg" aria-live="polite"></span></form>
+ <p id="seen" class="small" style="margin-top:12px"></p></section>
+
+
+<footer class="wrap">All times are Eastern. Drive times are estimates. Live maps: <a href="https://wv511.org/">WV 511</a>, <a href="https://goky.ky.gov/">GoKY</a>. Not affiliated with any place named here.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script><script src="traffic-key.js"></script><script src="app.js"></script>
+</body>
+</html>
